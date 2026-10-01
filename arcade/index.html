@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKETCH ARCADE · every world, ranked by the crowd.</title>
+<meta name="description" content="The public arcade of Sketch-A-Game. Every game here was drawn on paper by a kid, built for real, and published to the world. Play them. Beat them. Then sketch your own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0714; --deep:#120d24; --panel:#1a1333; --border:#372a5e;
+    --neon:#22e5c8; --pink:#f25ca2; --gold:#ffd428; --red:#e5484d; --blue:#8ad4ff; --green:#7ade5c;
+    --dim:#948cb5;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--void); color:#fff; font-family:'Nunito',-apple-system,sans-serif; font-size:17px; line-height:1.65; overflow-x:hidden; }
+  .px{ font-family:'Press Start 2P','Courier New',monospace; }
+  section{ max-width:1080px; margin:0 auto; padding:64px 22px; position:relative; }
+  h2{ font-family:'Press Start 2P',monospace; font-size:clamp(15px,3.2vw,26px); line-height:1.6; color:var(--neon); }
+  .sub{ color:var(--dim); font-weight:700; margin-top:12px; max-width:640px; font-size:clamp(14px,2vw,17px); }
+
+  nav{ position:sticky; top:0; z-index:60; background:rgba(10,7,20,0.92); backdrop-filter:blur(10px); border-bottom:2px solid var(--panel); }
+  .navin{ max-width:1080px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .marquee-logo{
+    background:linear-gradient(180deg,#241b47,#160f30); border:2px solid var(--neon); border-radius:12px;
+    padding:10px 18px; font-family:'Press Start 2P',monospace; font-size:12px; letter-spacing:1px;
+    color:var(--neon); text-shadow:0 0 12px rgba(34,229,200,0.8); box-shadow:0 0 18px rgba(34,229,200,0.25);
+  }
+  .marquee-logo b{ color:var(--pink); text-shadow:0 0 12px rgba(242,92,162,0.9); font-weight:400; }
+  .navlinks{ margin-left:auto; display:flex; gap:18px; font-weight:800; font-size:14px; align-items:center; }
+  .navlinks a{ color:var(--dim); text-decoration:none; }
+  .navlinks a:hover{ color:#fff; }
+  .navcta{ background:var(--gold); color:var(--void) !important; padding:9px 16px; border-radius:10px; }
+
+  .hero{ text-align:center; padding:70px 22px 44px; position:relative; }
+  h1{
+    font-family:'Press Start 2P',monospace; font-size:clamp(20px,4.6vw,42px); line-height:1.65;
+    color:#fff;
+  }
+  h1 .n{ color:var(--neon); text-shadow:0 0 18px rgba(34,229,200,0.7); }
+  h1 .p{ color:var(--pink); text-shadow:0 0 18px rgba(242,92,162,0.7); }
+  .hero-sub{ margin-top:16px; color:var(--dim); font-weight:800; font-size:clamp(14px,2.2vw,18px); }
+  .insert-coin{ margin-top:22px; font-family:'Press Start 2P',monospace; font-size:11px; color:var(--gold); letter-spacing:2px; animation:blink 1.2s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* leaderboard */
+  .board{ background:var(--deep); border:2px solid var(--border); border-radius:20px; overflow:hidden; margin-top:34px; }
+  .board-head{
+    display:flex; align-items:center; gap:14px; padding:16px 22px; background:var(--panel);
+    font-family:'Press Start 2P',monospace; font-size:10px; color:var(--gold); letter-spacing:1px; line-height:1.8;
+  }
+  .board-head .live{ margin-left:auto; color:var(--red); animation:blink 1s steps(2) infinite; }
+  .row{
+    display:flex; align-items:center; gap:16px; padding:18px 22px; border-top:2px solid var(--panel);
+    flex-wrap:wrap;
+  }
+  .row.top{ background:linear-gradient(90deg,rgba(255,212,40,0.08),transparent 70%); }
+  .rank{ font-family:'Press Start 2P',monospace; font-size:16px; width:52px; color:var(--dim); flex-shrink:0; }
+  .row.top .rank{ color:var(--gold); text-shadow:0 0 10px rgba(255,212,40,0.7); }
+  .gname{ font-family:'Press Start 2P',monospace; font-size:12px; line-height:1.8; color:#fff; }
+  .gby{ font-size:12.5px; color:var(--neon); font-weight:800; letter-spacing:1px; margin-top:2px; }
+  .gmeta{ margin-left:auto; text-align:right; }
+  .plays{ font-family:'Press Start 2P',monospace; font-size:13px; color:var(--green); }
+  .plays-l{ font-size:11px; color:var(--dim); font-weight:800; letter-spacing:1px; }
+  .rowbtns{ display:flex; gap:10px; flex-shrink:0; }
+  .bt{ font-weight:900; font-size:13px; padding:9px 16px; border-radius:9px; text-decoration:none; border:0; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .bt-play{ background:var(--green); color:var(--void); }
+  .bt-qr{ background:transparent; color:var(--blue); border:2px solid var(--blue); }
+  .row.empty{ opacity:0.75; }
+  .row.empty .gname{ color:#6f6a96; }
+  .row.empty .dash{ font-family:'Press Start 2P',monospace; color:#4c4470; font-size:11px; margin-left:auto; letter-spacing:2px; }
+  .claimline{ color:var(--blue); font-weight:800; font-size:13px; }
+
+  /* how publishing works */
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:36px; }
+  .step{ background:var(--panel); border:2px solid var(--border); border-radius:16px; padding:24px 20px; }
+  .step .n{ font-family:'Press Start 2P',monospace; color:var(--pink); font-size:13px; }
+  .step h3{ margin-top:12px; font-size:17px; font-weight:900; color:#fff; }
+  .step p{ margin-top:8px; color:var(--dim); font-weight:600; font-size:14px; }
+
+  .parents{ background:var(--deep); border-radius:18px; border:2px solid var(--panel); padding:28px; margin-top:36px; }
+  .parents h4{ font-weight:900; color:#fff; font-size:16px; }
+  .parents p{ color:var(--dim); font-weight:600; font-size:14.5px; margin-top:8px; }
+
+  .bigcta{ text-align:center; margin-top:50px; }
+  .btn{
+    display:inline-block; text-decoration:none; font-weight:900;
+    padding:17px 34px; border-radius:14px; transition:transform .1s; font-family:'Press Start 2P',monospace; font-size:13px;
+  }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-gold{ background:var(--gold); color:var(--void); box-shadow:0 6px 0 #b89400; }
+
+  footer{ border-top:2px solid var(--panel); text-align:center; padding:46px 22px 60px; }
+  .co{ font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2.2; }
+  .co a{ color:var(--gold); text-decoration:none; }
+
+  /* QR modal */
+  .qrback{ position:fixed; inset:0; background:rgba(5,3,12,0.85); display:none; align-items:center; justify-content:center; z-index:99; padding:20px; }
+  .qrback.open{ display:flex; }
+  .qrcard{ background:#fff; color:#14101f; border-radius:20px; padding:30px 28px; max-width:360px; width:100%; text-align:center; }
+  .qrcard h5{ font-family:'Press Start 2P',monospace; font-size:11px; line-height:1.8; }
+  .qrbox{ display:flex; justify-content:center; margin:18px 0 10px; }
+  .qrbox canvas, .qrbox img{ border:6px solid #14101f; border-radius:8px; }
+  .qrcard p{ font-weight:800; font-size:13.5px; color:#4a4460; }
+  .qrcard .u{ font-size:11px; word-break:break-all; color:#8a84a4; margin-top:8px; }
+  .qrclose{ margin-top:16px; background:#14101f; color:#fff; border:0; font-weight:900; padding:10px 22px; border-radius:10px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<nav><div class="navin">
+  <div class="marquee-logo">SKETCH <b>ARCADE</b></div>
+  <div class="navlinks">
+    <a href="../">Sketch·A·Game</a>
+    <a href="../#born">How games are made</a>
+    <a href="../#join" class="navcta">Make your own</a>
+  </div>
+</div></nav>
+
+<main>
+
+<div class="hero">
+  <h1><span class="n">EVERY GAME HERE</span><br>WAS <span class="p">DRAWN BY A KID.</span></h1>
+  <p class="hero-sub">Real games, drawn on paper and built for real.<br>Play them. Beat them. Then knock them off the top.</p>
+  <div class="insert-coin">▶ INSERT SKETCH TO CONTINUE ◀</div>
+</div>
+
+<section id="board" style="padding-top:0;">
+  <h2>THE LEADERBOARD</h2>
+  <p class="sub">Ranked by plays. Every time anyone on Earth plays a world, it counts. The top spot is never safe.</p>
+
+  <div class="board">
+    <div class="board-head">★ TOP WORLDS · ALL TIME <span class="live">● LIVE</span></div>
+
+    <div class="row top">
+      <div class="rank">1</div>
+      <div>
+        <div class="gname">N-RUN!</div>
+        <div class="gby">BY NAIYAN, AGE 8 · FOUNDER Nº1 · EST. 2026</div>
+      </div>
+      <div class="gmeta">
+        <div class="plays" id="plays1">1,204</div>
+        <div class="plays-l">PLAYS</div>
+      </div>
+      <div class="rowbtns">
+        <a class="bt bt-play" href="https://milan470.github.io/n-run/play/" target="_blank" rel="noopener">▶ PLAY</a>
+        <button class="bt bt-qr" onclick="showQR('N-RUN!','NAIYAN','https://milan470.github.io/n-run/play/')">⌗ QR</button>
+      </div>
+    </div>
+
+    <div class="row empty">
+      <div class="rank">2</div>
+      <div>
+        <div class="gname">— EMPTY CABINET —</div>
+        <div class="claimline">This could be your game, drawn this weekend.</div>
+      </div>
+      <div class="dash">AWAITING CHALLENGER</div>
+    </div>
+
+    <div class="row empty">
+      <div class="rank">3</div>
+      <div>
+        <div class="gname">— EMPTY CABINET —</div>
+        <div class="claimline">Somebody's little sister is coming for this spot.</div>
+      </div>
+      <div class="dash">AWAITING CHALLENGER</div>
+    </div>
+
+    <div class="row empty">
+      <div class="rank">4</div>
+      <div>
+        <div class="gname">— EMPTY CABINET —</div>
+        <div class="claimline">Dragons? Football? Lava kittens? Your call.</div>
+      </div>
+      <div class="dash">AWAITING CHALLENGER</div>
+    </div>
+  </div>
+</section>
+
+<section id="publish">
+  <h2>HOW GAMES GET HERE</h2>
+  <p class="sub">Every world starts private, family only. Going public is a choice you make together with a grown-up.</p>
+  <div class="steps">
+    <div class="step"><div class="n">I.</div><h3>Sketch &amp; build your world</h3><p>Print the free Creation Kit at <a href="../" style="color:var(--gold); font-weight:900;">Sketch·A·Game</a>, draw your game, and we build it for real.</p></div>
+    <div class="step"><div class="n">II.</div><h3>Flip the PUBLISH switch</h3><p>You and a grown-up choose to put your world in the Arcade. First name and age only. Never more.</p></div>
+    <div class="step"><div class="n">III.</div><h3>Share your QR card</h3><p>Every published world gets its own QR code. Friends scan it with a phone camera and they're playing your game in seconds.</p></div>
+    <div class="step"><div class="n">IV.</div><h3>Climb the board</h3><p>Every play, anywhere, counts. Watch your world climb. Defend your spot with new levels and weapons.</p></div>
+  </div>
+
+  <div class="parents">
+    <h4>For the grown-ups (the quiet bit)</h4>
+    <p>Worlds are private until you decide otherwise. Public pages show a first name and age, nothing else. There's no chat, no comments, no messaging. A visitor can do exactly two things here: play a game and see its rank. QR links go to the game page and nowhere else.</p>
+  </div>
+
+  <div class="bigcta">
+    <a class="btn btn-gold" href="../#join">SKETCH YOUR OWN GAME →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="co">SKETCH ARCADE · the public face of <a href="../">SKETCH·A·GAME</a><br>EVERY WORLD BEGINS ON PAPER · EST. 2026</p>
+</footer>
+
+<div class="qrback" id="qrback" onclick="if(event.target===this)closeQR()">
+  <div class="qrcard">
+    <h5 id="qrtitle">SCAN TO PLAY N-RUN!</h5>
+    <div class="qrbox" id="qrbox"></div>
+    <p id="qrby">Made by Naiyan, age 8, with Sketch·A·Game.</p>
+    <p style="margin-top:8px; color:#e5484d;">Then sketch your own at sketchagame.com</p>
+    <div class="u" id="qrurl"></div>
+    <button class="qrclose" onclick="closeQR()">CLOSE</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* live-ish plays counter (demo until real telemetry is wired) */
+let plays = 1204;
+const el1 = document.getElementById('plays1');
+setInterval(()=>{
+  if (Math.random() < 0.45){
+    plays += 1;
+    el1.textContent = plays.toLocaleString('en-GB');
+  }
+}, 2600);
+
+/* QR share card */
+let qr = null;
+function showQR(name, by, url){
+  document.getElementById('qrtitle').textContent = 'SCAN TO PLAY ' + name;
+  document.getElementById('qrby').textContent = 'Made by ' + by.charAt(0) + by.slice(1).toLowerCase() + ', age 8, with Sketch·A·Game.';
+  document.getElementById('qrurl').textContent = url;
+  const box = document.getElementById('qrbox');
+  box.innerHTML = '';
+  if (window.QRCode){
+    qr = new QRCode(box, { text:url, width:190, height:190, colorDark:'#14101f', colorLight:'#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    box.innerHTML = '<p style="font-weight:900;">' + url + '</p>';
+  }
+  document.getElementById('qrback').classList.add('open');
+}
+function closeQR(){ document.getElementById('qrback').classList.remove('open'); }
+</script>
+</body>
+</html>

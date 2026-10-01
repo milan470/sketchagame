@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grown-Up Desk · SKETCH·A·GAME</title>
+<meta name="description" content="The parent side of Sketch·A·Game. Your family's worlds, the billing, the switches. All of it here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --void:#0e0e1a; --deep:#151528; --panel:#1c1c34; --border:#3c3c62;
+    --gold:#ffd428; --red:#e5484d; --blue:#8ad4ff; --green:#7ade5c; --pink:#f25ca2; --dim:#9a94b8; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--void); color:#fff; font-family:'Nunito',-apple-system,sans-serif; font-size:16px; line-height:1.6; }
+  nav{ position:sticky; top:0; z-index:60; background:rgba(14,14,26,0.92); backdrop-filter:blur(10px); border-bottom:2px solid var(--panel); }
+  .navin{ max-width:980px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:18px; }
+  .badge-logo{ background:var(--red); color:#fff; padding:9px 18px 10px; border-radius:12px; box-shadow:0 4px 0 #a12f34; font-family:'Press Start 2P',monospace; font-size:11px; letter-spacing:1px; text-decoration:none; }
+  .badge-logo b{ color:var(--gold); font-weight:400; }
+  .navlinks{ margin-left:auto; display:flex; gap:16px; font-weight:800; font-size:14px; }
+  .navlinks a{ color:var(--dim); text-decoration:none; } .navlinks a:hover{ color:#fff; }
+  main{ max-width:980px; margin:0 auto; padding:44px 22px 80px; }
+  .preview{ background:#241d05; border:2px solid var(--gold); border-radius:12px; padding:12px 18px; font-weight:800; font-size:13.5px; color:var(--gold); margin-bottom:30px; }
+  h1{ font-family:'Press Start 2P',monospace; font-size:clamp(16px,3.4vw,26px); line-height:1.7; }
+  .sub{ color:var(--dim); font-weight:700; margin-top:8px; }
+  h2{ font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); letter-spacing:1px; margin:44px 0 14px; line-height:1.8; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card{ background:var(--panel); border:2px solid var(--border); border-radius:14px; padding:20px; }
+  .card p{ color:#d5d0e8; font-weight:600; font-size:14.5px; }
+  .card .mut{ color:var(--dim); font-size:13px; font-weight:700; }
+  .maker{ display:flex; gap:14px; align-items:center; }
+  .avatar{ width:52px; height:52px; border-radius:12px; background:#0b0b18; border:2px solid var(--border); image-rendering:pixelated; flex-shrink:0; }
+  .mname{ font-weight:900; font-size:17px; }
+  .stat{ font-family:'Press Start 2P',monospace; font-size:15px; color:var(--green); }
+  .statl{ font-size:12px; color:var(--dim); font-weight:800; letter-spacing:1px; margin-top:2px; }
+  .row3{ display:flex; gap:22px; flex-wrap:wrap; margin-top:12px; }
+  .addcard{ border:2px dashed #4c4c78; background:rgba(28,28,52,0.5); display:flex; align-items:center; justify-content:center; min-height:92px; color:var(--blue); font-weight:800; cursor:pointer; border-radius:14px; }
+  .worldrow{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .wname{ font-family:'Press Start 2P',monospace; font-size:11px; line-height:1.8; }
+  .plan{ font-size:12px; font-weight:900; color:var(--void); background:var(--gold); padding:3px 10px; border-radius:99px; }
+  .sw{ margin-left:auto; display:flex; align-items:center; gap:10px; font-weight:800; font-size:13.5px; color:var(--dim); }
+  .toggle{ width:46px; height:26px; border-radius:99px; background:#34345a; border:2px solid var(--border); position:relative; cursor:pointer; transition:background .15s; flex-shrink:0; }
+  .toggle::after{ content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#8f89b3; transition:all .15s; }
+  .toggle.on{ background:var(--green); }
+  .toggle.on::after{ left:22px; background:var(--void); }
+  .drop{ border:2px dashed #4c4c78; border-radius:14px; padding:28px; text-align:center; color:var(--dim); font-weight:700; background:rgba(28,28,52,0.5); }
+  .btn{ display:inline-block; text-decoration:none; font-weight:900; padding:12px 22px; border-radius:12px; font-family:'Press Start 2P',monospace; font-size:11px; background:var(--gold); color:var(--void); box-shadow:0 4px 0 #b89400; border:0; cursor:pointer; margin-top:14px; }
+  ul.tw{ list-style:none; }
+  ul.tw li{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1.5px dashed #34345a; font-weight:700; font-size:14.5px; }
+  ul.tw li:last-child{ border-bottom:0; }
+  footer{ border-top:2px solid var(--panel); text-align:center; padding:36px 22px; }
+  .co{ font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2.2; }
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="badge-logo" href="../">SKETCH<b>·A·</b>GAME</a>
+  <div class="navlinks">
+    <a href="../#map">The World</a>
+    <a href="../arcade/">The Arcade</a>
+    <a href="../#join">Pricing</a>
+  </div>
+</div></nav>
+<main>
+  <div class="preview">This is a working preview with example data. Family accounts open at launch.</div>
+  <h1>THE GROWN-UP DESK</h1>
+  <p class="sub">Your family's worlds, the billing, the switches. All of it here.</p>
+
+  <h2>YOUR MAKERS</h2>
+  <div class="grid">
+    <div class="card maker">
+      <canvas class="avatar" id="av1" width="12" height="14"></canvas>
+      <div>
+        <div class="mname">Naiyan, 8</div>
+        <div class="mut">Founder Nº1 · 1 world · joined on the family iPad</div>
+      </div>
+    </div>
+    <div class="addcard" onclick="alert('Preview only. Adding makers opens at launch.')">+ Add a maker</div>
+  </div>
+  <p class="mut" style="margin-top:12px; max-width:640px;">Add a maker: first name, age, pick an avatar. No email, no password. They join the family device with a code you approve, and their saves follow them into every game.</p>
+
+  <h2>THIS WEEK</h2>
+  <div class="card">
+    <div class="row3">
+      <div><div class="stat">42 min</div><div class="statl">PLAYED</div></div>
+      <div><div class="stat">38 min</div><div class="statl">BUILDING</div></div>
+      <div><div class="stat">12</div><div class="statl">PLAYS BY OTHERS</div></div>
+      <div><div class="stat">1</div><div class="statl">DECREE WENT LIVE</div></div>
+    </div>
+    <p class="mut" style="margin-top:12px;">Naiyan played for 42 minutes and spent 38 minutes building. N-RUN! was played 12 times by other people. One decree went live.</p>
+  </div>
+
+  <h2>WORLDS</h2>
+  <div class="card">
+    <div class="worldrow">
+      <div class="wname">⭐ N-RUN!</div>
+      <span class="plan">RULE · £50 a year</span>
+      <div class="sw">Public on the Arcade <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <p class="mut" style="margin-top:12px;">Public means: first name, age, and the game, on the Arcade leaderboard. Nothing else. Flip it back to private any time and the page disappears.</p>
+  </div>
+
+  <h2>SEND SKETCHES</h2>
+  <div class="drop">
+    <p>Photograph the finished sheets, flat on the table, good light.<br>Pick which maker they belong to and send. We'll write back when the build starts, and the game arrives the next morning.</p>
+    <a class="btn" href="mailto:hello@sketchagame.com?subject=Sketches%20from%20the%20Grown-Up%20Desk">SEND BY EMAIL</a>
+  </div>
+
+  <h2>BILLING</h2>
+  <div class="card">
+    <p>One card, one page. Rule Your World is £10 a month or £50 a year. Epic World is £15 a month or £75 a year. Cancel whenever. The world stays playable, exactly as it was.</p>
+  </div>
+
+  <h2>TELL ME WHEN</h2>
+  <div class="card">
+    <ul class="tw">
+      <li><div class="toggle on" onclick="this.classList.toggle('on')"></div> a game arrives</li>
+      <li><div class="toggle on" onclick="this.classList.toggle('on')"></div> a decree goes live</li>
+      <li><div class="toggle on" onclick="this.classList.toggle('on')"></div> a world hits a play milestone</li>
+      <li><div class="toggle on" onclick="this.classList.toggle('on')"></div> the free week is running out</li>
+    </ul>
+    <p class="mut" style="margin-top:10px;">Each one is a switch. Turn off anything you don't want.</p>
+  </div>
+</main>
+<footer>
+  <p class="co">SKETCH·A·GAME · THE GROWN-UP DESK · NO ADS, NO CHAT, NO IN-APP PURCHASES</p>
+</footer>
+<script>
+/* Naiyan's avatar, same pixel DNA as the game */
+const c = document.getElementById('av1'), p = c.getContext('2d');
+const px = (x,y,w,h,col)=>{ p.fillStyle=col; p.fillRect(x,y,w||1,h||1); };
+px(2,0,8,1,'#181410'); px(1,1,10,2,'#181410'); px(2,3,8,4,'#8d5524');
+px(1,3,1,2,'#181410'); px(10,3,1,2,'#181410');
+px(4,4,1,1,'#111'); px(8,4,1,1,'#111');
+px(2,7,8,4,'#e07b28'); px(1,7,1,3,'#e07b28'); px(10,7,1,3,'#e07b28');
+px(2,11,8,2,'#4a3220'); px(1,13,4,1,'#3a2417'); px(7,13,4,1,'#3a2417');
+</script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKETCH·A·GAME · A world drawn by kids.</title>
+<meta name="description" content="There's a world made entirely of kids' drawings. Every game in it began as a sketch on paper. N-RUN! was the first land. Most of the map is still unclaimed. Draw a game and claim yours.">
+<link rel="canonical" href="https://sketchagame.com/">
+<meta name="theme-color" content="#0e0e1a">
+<meta property="og:title" content="There is a world made of kids' drawings.">
+<meta property="og:description" content="Every game in it began as a sketch on paper. Most of the map is still unclaimed.">
+<meta property="og:image" content="https://sketchagame.com/og.png">
+<meta property="og:url" content="https://sketchagame.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sketch·A·Game">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0e0e1a; --deep:#151528; --panel:#1c1c34; --border:#3c3c62;
+    --gold:#ffd428; --red:#e5484d; --blue:#8ad4ff; --green:#7ade5c; --pink:#f25ca2;
+    --dim:#9a94b8;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--void); color:#fff;
+    font-family:'Nunito',-apple-system,sans-serif; font-size:17px; line-height:1.65;
+    overflow-x:hidden;
+  }
+  .px{ font-family:'Press Start 2P','Courier New',monospace; }
+  section{ max-width:1080px; margin:0 auto; padding:76px 22px; position:relative; }
+  h2{ font-family:'Press Start 2P',monospace; font-size:clamp(16px,3.4vw,28px); line-height:1.6; color:var(--gold); }
+  .sub{ color:var(--dim); font-weight:700; margin-top:14px; max-width:640px; font-size:clamp(14px,2vw,17px); }
+
+  /* nav */
+  nav{ position:sticky; top:0; z-index:60; background:rgba(14,14,26,0.9); backdrop-filter:blur(10px); border-bottom:2px solid var(--panel); }
+  .navin{ max-width:1080px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:20px; }
+  .badge-logo{
+    background:var(--red); color:#fff; padding:9px 18px 10px; border-radius:12px;
+    box-shadow:0 4px 0 #a12f34; font-family:'Press Start 2P',monospace; font-size:11px; letter-spacing:1px;
+  }
+  .badge-logo b{ color:var(--gold); font-weight:400; }
+  .navlinks{ margin-left:auto; display:flex; gap:20px; font-weight:800; font-size:14px; }
+  .navlinks a{ color:var(--dim); text-decoration:none; }
+  .navlinks a:hover{ color:#fff; }
+  .navcta{ background:var(--gold); color:var(--void) !important; padding:9px 16px; border-radius:10px; }
+
+  /* hero */
+  .hero{ position:relative; text-align:center; padding:0; max-width:none; }
+  #world{ display:block; width:100%; height:min(72vh,640px); }
+  .hero-copy{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    pointer-events:none; padding:0 20px;
+  }
+  .hero-copy > *{ pointer-events:auto; }
+  h1{
+    font-family:'Press Start 2P',monospace; font-size:clamp(18px,4.2vw,40px); line-height:1.7;
+    text-shadow:0 4px 0 rgba(0,0,0,0.55); max-width:900px;
+  }
+  h1 .g{ color:var(--gold); } h1 .r{ color:#ff7b81; }
+  .hero-sub{ margin-top:18px; font-weight:800; color:#e6e2f5; text-shadow:0 2px 0 rgba(0,0,0,0.6); font-size:clamp(14px,2.2vw,19px); }
+  .btn{
+    display:inline-block; text-decoration:none; font-weight:900; font-size:16px;
+    padding:17px 34px; border-radius:14px; transition:transform .1s; font-family:'Press Start 2P',monospace; font-size:13px;
+  }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-gold{ background:var(--gold); color:var(--void); box-shadow:0 6px 0 #b89400; }
+  .btn-line{ background:rgba(14,14,26,0.6); color:#fff; border:3px solid #fff; }
+  .ctas{ margin-top:30px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .scrollhint{ margin-top:26px; font-size:11px; color:#cfc9e8; letter-spacing:2px; font-weight:800; }
+
+  /* map */
+  .lands{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-top:40px; }
+  .land{
+    border-radius:16px; overflow:hidden; position:relative;
+    background:var(--panel); border:2px solid var(--border);
+  }
+  .land.founded{ border:3px solid var(--gold); box-shadow:0 0 26px rgba(255,212,40,0.25); grid-column:span 2; min-width:280px; }
+  .land iframe{ width:100%; aspect-ratio:16/9; border:0; display:block; pointer-events:none; background:#000; }
+  .landinfo{ padding:16px 18px 18px; }
+  .landname{ font-family:'Press Start 2P',monospace; font-size:12px; color:#fff; line-height:1.8; }
+  .landby{ font-size:12.5px; color:var(--gold); font-weight:800; letter-spacing:1px; margin-top:6px; }
+  .land .playbtn{ display:inline-block; margin-top:12px; font-weight:900; font-size:13px; color:var(--void); background:var(--green); padding:8px 16px; border-radius:9px; text-decoration:none; }
+  .land.empty{
+    border:2px dashed #4c4c78; background:rgba(28,28,52,0.5);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:230px; text-align:center; padding:20px;
+  }
+  .land.empty svg{ opacity:0.8; }
+  .unclaimed{ font-family:'Press Start 2P',monospace; font-size:10px; color:#6f6a96; letter-spacing:1px; line-height:2; margin-top:14px; }
+  .claim{ color:var(--blue); font-weight:800; font-size:13px; margin-top:8px; }
+
+  /* born */
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:40px; }
+  .step{ background:var(--panel); border:2px solid var(--border); border-radius:16px; padding:24px 20px; }
+  .step .n{ font-family:'Press Start 2P',monospace; color:var(--red); font-size:13px; }
+  .step h3{ margin-top:12px; font-size:17px; font-weight:900; color:#fff; }
+  .step p{ margin-top:8px; color:var(--dim); font-weight:600; font-size:14px; }
+  .step .free{ color:var(--green); font-weight:900; font-size:12px; letter-spacing:1px; }
+
+  /* citizens */
+  #citizens{ display:block; width:100%; height:130px; margin-top:34px; border-radius:16px; background:linear-gradient(#1a1a30,#131324); border:2px solid var(--border); }
+
+  /* founder */
+  .founder{
+    background:linear-gradient(135deg,#241d05,#1a1505 60%,#141005);
+    border:3px solid var(--gold); border-radius:22px; padding:clamp(26px,4.5vw,48px); margin-top:36px;
+  }
+  .founder .tag{ font-family:'Press Start 2P',monospace; font-size:10px; color:var(--gold); letter-spacing:2px; line-height:2; }
+  .founder h3{ font-family:'Press Start 2P',monospace; font-size:clamp(14px,2.8vw,22px); margin-top:14px; line-height:1.7; color:#fff; }
+  .founder p{ color:#d8cfa8; font-weight:600; margin-top:14px; max-width:680px; }
+  .decrees{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:26px; }
+  .decree{ background:rgba(0,0,0,0.35); border:1.5px solid #6b5a1a; border-radius:12px; padding:16px; }
+  .decree .q{ font-style:italic; font-weight:700; color:#fff; font-size:15px; line-height:1.5; }
+  .decree .m{ margin-top:10px; font-family:'Press Start 2P',monospace; font-size:8px; color:var(--green); letter-spacing:1px; line-height:1.9; }
+
+  /* join */
+  .plans{ display:flex; gap:20px; flex-wrap:wrap; margin-top:40px; }
+  .plan{ flex:1 1 300px; background:var(--panel); border:2px solid var(--border); border-radius:18px; padding:30px; }
+  .plan.hot{ border:3px solid var(--gold); }
+  .plan .ttl{ font-family:'Press Start 2P',monospace; font-size:11px; letter-spacing:1px; color:var(--blue); line-height:1.8; }
+  .plan .amt{ font-size:44px; font-weight:900; margin-top:10px; }
+  .plan .amt small{ font-size:16px; color:var(--dim); font-weight:700; }
+  .plan ul{ list-style:none; margin-top:16px; }
+  .plan li{ padding:8px 0; border-bottom:1.5px dashed #34345a; font-weight:700; font-size:14.5px; color:#e6e2f5; }
+  .plan li::before{ content:"▸ "; color:var(--gold); }
+  .plan .btn{ width:100%; text-align:center; margin-top:22px; }
+
+  /* parents */
+  .parents{ background:var(--deep); border-radius:18px; border:2px solid var(--panel); padding:28px; margin-top:20px; }
+  .parents h4{ font-weight:900; color:#fff; font-size:16px; }
+  .parents p{ color:var(--dim); font-weight:600; font-size:14.5px; margin-top:8px; }
+
+  footer{ border-top:2px solid var(--panel); text-align:center; padding:56px 22px 70px; }
+  .myth{ max-width:640px; margin:0 auto; color:var(--dim); font-weight:700; font-size:15px; line-height:1.9; }
+  .myth b{ color:var(--gold); }
+  .foot-links{ display:flex; gap:8px 20px; justify-content:center; flex-wrap:wrap; font-weight:800; font-size:13.5px; margin-bottom:20px; }
+  .foot-links a{ color:var(--dim); text-decoration:none; }
+  .foot-links a:hover{ color:#fff; }
+  .co a{ color:var(--gold); text-decoration:none; }
+  .co{ margin-top:24px; font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2; }
+</style>
+</head>
+<body>
+
+<nav><div class="navin">
+  <div class="badge-logo">SKETCH<b>·A·</b>GAME</div>
+  <div class="navlinks">
+    <a href="#map">The World</a>
+    <a href="arcade/">The Arcade</a>
+    <a href="story/">Our Story</a>
+    <a href="#born">How worlds are born</a>
+    <a href="#founder">Founder Nº1</a>
+    <a href="#join">Pricing</a>
+    <a href="start/" class="navcta">Claim your land</a>
+  </div>
+</div></nav>
+
+<main>
+
+<div class="hero">
+  <canvas id="world"></canvas>
+  <div class="hero-copy">
+    <h1>THERE IS A WORLD<br>MADE OF <span class="g">KIDS' DRAWINGS.</span></h1>
+    <p class="hero-sub">Every game in it started as a drawing on somebody's kitchen table.<br>Most of the map is still <b>unclaimed</b>.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="start/">SKETCH A GAME</a>
+      <a class="btn btn-line" href="#map">EXPLORE THE WORLD</a>
+    </div>
+    <div class="scrollhint">▼ THE MAP AWAITS ▼</div>
+  </div>
+</div>
+
+<section id="map">
+  <h2>THE WORLD SO FAR</h2>
+  <p class="sub">One land is alive. The rest of the map is empty, waiting for whoever draws next.</p>
+  <div class="lands">
+    <div class="land founded">
+      <iframe src="https://milan470.github.io/n-run/play/" title="N-RUN! · Land Nº1, live" scrolling="no" loading="lazy"></iframe>
+      <div class="landinfo">
+        <div class="landname">⭐ N-RUN! · LAND Nº1</div>
+        <div class="landby">FOUNDED BY NAIYAN, AGE 8 · EST. 2026</div>
+        <a class="playbtn" href="https://milan470.github.io/n-run/play/" target="_blank" rel="noopener">▶ ENTER THIS LAND</a>
+      </div>
+    </div>
+    <div class="land empty">
+      <svg width="70" height="70" viewBox="0 0 70 70"><path d="M15 52 Q20 20 38 24 Q58 28 52 48 Q40 62 15 52 Z" fill="none" stroke="#5c5688" stroke-width="3" stroke-dasharray="6 6"/><text x="28" y="45" font-size="26" fill="#5c5688" font-family="monospace">?</text></svg>
+      <div class="unclaimed">UNCLAIMED LAND</div>
+      <div class="claim">Waiting for a sketch.<br>Maybe yours.</div>
+    </div>
+    <div class="land empty">
+      <svg width="70" height="70" viewBox="0 0 70 70"><path d="M12 40 Q26 12 44 22 Q62 32 50 50 Q30 64 12 40 Z" fill="none" stroke="#5c5688" stroke-width="3" stroke-dasharray="6 6"/><text x="28" y="45" font-size="26" fill="#5c5688" font-family="monospace">?</text></svg>
+      <div class="unclaimed">UNCLAIMED LAND</div>
+      <div class="claim">Dragons? Football?<br>Lava kittens? You decide.</div>
+    </div>
+    <div class="land empty">
+      <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="36" r="22" fill="none" stroke="#5c5688" stroke-width="3" stroke-dasharray="6 6"/><text x="28" y="45" font-size="26" fill="#5c5688" font-family="monospace">?</text></svg>
+      <div class="unclaimed">UNCLAIMED LAND</div>
+      <div class="claim">Your name goes<br>in lights here.</div>
+    </div>
+  </div>
+  <div style="margin-top:26px; text-align:center;">
+    <a class="btn btn-line" href="arcade/" style="border-color:var(--blue); color:var(--blue);">▶ ENTER THE SKETCH ARCADE · every public world, ranked</a>
+  </div>
+</section>
+
+<section id="born">
+  <h2>HOW WORLDS ARE BORN</h2>
+  <p class="sub">Nobody types anything into a computer. Every world starts the same way: a kid, a pencil, a piece of paper. And it can be any game at all. Mazes, castles, football, space, lava kittens. If a kid can draw it, we can build it.</p>
+  <div class="steps">
+    <div class="step"><div class="n">I.</div><h3><a href="creation-kit.pdf" download="sketch-a-game-creation-kit.pdf" style="color:inherit;">Print the Creation Kit ↓</a></h3><p>The Big Idea. Heroes &amp; Powers. Monsters &amp; Traps. Then your world: the grid for runners, the open page for everything else. <span class="free">FREE</span></p></div>
+    <div class="step"><div class="n">II.</div><h3>Sketch your world</h3><p>Felt-tips, crayons, terrible spelling. All welcome. The weirder the better.</p></div>
+    <div class="step"><div class="n">III.</div><h3>Send it through the portal</h3><p>A grown-up photographs the pages and emails them to <b style="color:var(--gold);">hello@sketchagame.com</b>. That's the whole grown-up job.</p></div>
+    <div class="step"><div class="n">IV.</div><h3>Your world comes alive</h3><p>A real, playable game comes back. Your heroes, your monsters, your name in the credits. Works on any phone, tablet or computer. <span class="free">FIRST WORLD FREE, AND YOURS TO KEEP</span></p></div>
+  </div>
+  <canvas id="citizens"></canvas>
+  <p class="sub" style="margin-top:10px; font-size:13px;">▲ citizens of the world so far. Every one was a felt-tip drawing first.</p>
+</section>
+
+<section id="founder">
+  <div class="founder">
+    <div class="tag">⚑ THE LEGEND OF FOUNDER Nº1</div>
+    <h3>NAIYAN, AGE 8, DREW FOUR PAGES.<br>NOW HE RUNS A WORLD.</h3>
+    <p>Seven heroes. Ten weapons. Laser turrets, spike pits, and a level editor the whole family argues over. Every feature started as his drawing, or his order. These are real ones. All shipped:</p>
+    <div class="decrees">
+      <div class="decree"><div class="q">"Make it so when you jump on their heads, THEY die, not you."</div><div class="m">DECREE Nº14 · SHIPPED SAME DAY</div></div>
+      <div class="decree"><div class="q">"Weapons for everyone. Add a sword, a trident and a blaster."</div><div class="m">DECREE Nº11 · SHIPPED</div></div>
+      <div class="decree"><div class="q">"All of the weapons break blocks too."</div><div class="m">DECREE Nº16 · SHIPPED</div></div>
+      <div class="decree"><div class="q">"Bowser is now called BRUISER."</div><div class="m">DECREE Nº17 · SHIPPED</div></div>
+    </div>
+    <div class="ctas" style="justify-content:flex-start; margin-top:30px;">
+      <a class="btn btn-gold" href="https://milan470.github.io/n-run/" target="_blank" rel="noopener">VISIT LAND Nº1</a>
+      <a class="btn btn-line" href="story/">READ THE FULL LEGEND</a>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <h2>CLAIM YOUR LAND</h2>
+  <p class="sub">The map doesn't fill itself.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="ttl">FOUND A WORLD</div>
+      <div class="amt">FREE</div>
+      <ul>
+        <li>The Creation Kit, ready to print</li>
+        <li>Send the sketches, we build the game</li>
+        <li>Playable anywhere, name in the credits</li>
+        <li>Yours to keep, playable <b>for good</b>. It just stops growing</li>
+      </ul>
+      <a class="btn btn-line" href="start/" style="border-color:var(--border); color:#fff;">START FOR FREE</a>
+    </div>
+    <div class="plan hot">
+      <div class="ttl">RULE YOUR WORLD</div>
+      <div class="amt">£10<small>/month</small></div>
+      <div style="font-weight:900; color:var(--gold); margin-top:2px;">or £50 for the whole year</div>
+      <ul>
+        <li>Your land saved on the map. <b>For good</b></li>
+        <li>Public in the Arcade, or private. Your call</li>
+        <li>Unlimited decrees: new weapons, monsters, realms</li>
+        <li>One decree a day, live by breakfast</li>
+        <li>Share codes on. Family tournaments unlocked</li>
+        <li>Cancel anytime · your world stays playable, always</li>
+        <li>The £50 year pass is the same one that comes in the gift box</li>
+      </ul>
+      <a class="btn btn-gold" href="start/">CLAIM MY LAND</a>
+    </div>
+    <div class="plan">
+      <div class="ttl" style="color:var(--pink);">EPIC WORLD</div>
+      <div class="amt">£15<small>/month</small></div>
+      <div style="font-weight:900; color:var(--gold); margin-top:2px;">or £75 for the whole year</div>
+      <ul>
+        <li>A whole quest, with a world map and level select</li>
+        <li>New levels as decrees · a boss level to finish</li>
+        <li>Progress saved across every level</li>
+        <li>Everything in Rule Your World included</li>
+        <li>Your artist picks it. The tick-box on Sheet 4</li>
+      </ul>
+      <a class="btn btn-line" href="start/" style="border-color:var(--pink); color:#fff;">BUILD MY QUEST</a>
+    </div>
+  </div>
+  <div class="parents">
+    <h4>For the grown-ups (the quiet bit)</h4>
+    <p>Nobody codes anything. Your kid draws and gives the orders, we do the building. No ads, no chat, no strangers. Worlds are shared by family link only. You need a printer, a phone camera and about two minutes. If you ever cancel, the world stays playable exactly as it was. We don't delete children's games. The free world is yours to keep, playable for good; paying is what lets it keep growing. What you actually get is a kid who stops asking to play games and starts telling you about the one they're making. You'll hear about it at dinner.</p>
+    <p style="margin-top:12px;"><a href="family/" style="color:var(--blue); font-weight:800;">Have a look at the Grown-Up Desk →</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="myth">In the beginning there was a boy, four felt-tip pages, and an engineer called <b>Jerry Lawson</b>, the man who made it possible for anyone to put their own game in the machine. The boy put Jerry in his game. The game became the first land. The world has been growing ever since.</p>
+  <div class="foot-links">
+    <a href="start/">Claim your land</a>
+    <a href="arcade/">The Arcade</a>
+    <a href="story/">Our Story</a>
+    <a href="legal/terms.html">Terms</a>
+    <a href="legal/privacy.html">Privacy</a>
+    <a href="legal/refunds.html">Cancelling &amp; refunds</a>
+    <a href="legal/safety.html">Children's safety</a>
+  </div>
+  <p class="co">SKETCH·A·GAME · EST. 2026 · EVERY WORLD BEGINS ON PAPER<br>
+  Run by <span id="t-name">Milan Ahmed</span>, trading as Sketch·A·Game · <a href="#" data-mailto>hello@sketchagame.com</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* ============ HERO WORLD — a living sketch-world ============ */
+const cv = document.getElementById('world');
+const g = cv.getContext('2d');
+let W = 0, H = 0, t = 0;
+function size(){
+  W = cv.width = cv.clientWidth * devicePixelRatio;
+  H = cv.height = cv.clientHeight * devicePixelRatio;
+}
+addEventListener('resize', size); size();
+
+/* sprites (same pixel DNA as the game itself) */
+function makeChar(o){
+  const c = document.createElement('canvas'); c.width = 12; c.height = 14;
+  const p = c.getContext('2d');
+  const px = (x,y,w,h,col)=>{ p.fillStyle=col; p.fillRect(x,y,w||1,h||1); };
+  const skin=o.skin, hair=o.hair, shirt=o.shirt, pants=o.pants, shoe=o.shoe||'#3a2417';
+  px(2,0,8,1,hair); px(1,1,10,2,hair);
+  if (o.cap) px(1,2,11,1,hair);
+  px(2,3,8,4,skin);
+  if (!o.cap){ px(1,3,1,2,hair); px(10,3,1,2,hair); }
+  if (o.headband) px(2,3,8,1,o.headband);
+  px(4,4,1,1,'#111'); px(8,4,1,1,'#111');
+  if (o.glasses){ px(3,3,3,1,'#111'); px(7,3,3,1,'#111'); px(6,4,1,1,'#111'); }
+  if (o.moustache) px(3,6,6,1,'#1c1210');
+  px(2,7,8,4,shirt);
+  if (o.bib){ px(4,7,4,3,'#fff'); }
+  if (o.belly) px(4,8,4,3,o.belly);
+  px(1,7,1,3,o.sleeves||shirt); px(10,7,1,3,o.sleeves||shirt);
+  px(2,11,8,2,pants);
+  px(1,13,4,1,shoe); px(7,13,4,1,shoe);
+  if (o.bow){ px(0,0,2,2,o.bow); }
+  if (o.horns){ px(1,0,1,2,'#fff'); px(10,0,1,2,'#fff'); }
+  return c;
+}
+const CHARS = [
+  makeChar({skin:'#8d5524',hair:'#181410',shirt:'#e07b28',pants:'#4a3220',glasses:true,moustache:true}),
+  makeChar({skin:'#f2c29b',hair:'#d61e1e',shirt:'#2b58d8',pants:'#2b58d8',sleeves:'#d61e1e',cap:true,moustache:true}),
+  makeChar({skin:'#5ba829',hair:'#e0521c',shirt:'#5ba829',belly:'#f5deb0',pants:'#3d7a1a',horns:true}),
+  makeChar({skin:'#8fd14f',hair:'#ffb52e',shirt:'#8fd14f',bib:true,pants:'#5ba829',horns:true}),
+  makeChar({skin:'#f2c29b',hair:'#6b4a2b',shirt:'#3fa7d6',pants:'#35526b'}),
+  makeChar({skin:'#f6d0b8',hair:'#f7d038',shirt:'#f25ca2',pants:'#c23a80',bow:'#ff8ac2'}),
+  makeChar({skin:'#f2c29b',hair:'#181410',shirt:'#f4f4f0',pants:'#f4f4f0',headband:'#e02222',shoe:'#f4f4f0'}),
+];
+
+function drawIsland(x, y, w, flagCol, label){
+  const s = devicePixelRatio;
+  g.save(); g.translate(x, y);
+  // floating rock
+  g.fillStyle = '#2b2247';
+  g.beginPath();
+  g.moveTo(-w/2, 0); g.lineTo(w/2, 0); g.lineTo(w*0.3, w*0.42); g.lineTo(-w*0.25, w*0.38);
+  g.closePath(); g.fill();
+  // grass top
+  g.fillStyle = '#3f9e3f'; g.fillRect(-w/2, -8*s, w, 10*s);
+  g.fillStyle = '#7ade5c'; g.fillRect(-w/2, -8*s, w, 3*s);
+  // flag
+  g.fillStyle = '#d8d8e0'; g.fillRect(w*0.28, -34*s, 2.5*s, 28*s);
+  g.fillStyle = flagCol;
+  g.beginPath(); g.moveTo(w*0.28+2.5*s, -34*s); g.lineTo(w*0.28+16*s, -28*s); g.lineTo(w*0.28+2.5*s, -22*s); g.closePath(); g.fill();
+  if (label){
+    g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = `${8*s}px "Press Start 2P", monospace`;
+    g.textAlign = 'center'; g.fillText(label, 0, w*0.42 + 14*s);
+  }
+  g.restore();
+}
+
+function frame(){
+  requestAnimationFrame(frame);
+  t++;
+  const s = devicePixelRatio;
+  // space→dusk gradient
+  const gr = g.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0,'#07021a'); gr.addColorStop(0.55,'#241548'); gr.addColorStop(1,'#3a1f5e');
+  g.fillStyle = gr; g.fillRect(0,0,W,H);
+  // stars
+  g.fillStyle = '#fff';
+  for (let i=0;i<90;i++){
+    const x = (i*173 + 40) % W, y = (i*97) % (H*0.75);
+    const tw = (Math.floor(t/22)+i)%9===0 ? 3*s : 1.6*s;
+    g.globalAlpha = 0.4 + 0.6*Math.abs(Math.sin(t/60 + i));
+    g.fillRect(x, y, tw, tw);
+  }
+  g.globalAlpha = 1;
+  // planet
+  const px_ = W*0.82, py_ = H*0.2;
+  g.fillStyle = '#c86a3c'; g.beginPath(); g.arc(px_, py_, 34*s, 0, Math.PI*2); g.fill();
+  g.fillStyle = '#e8925c'; g.beginPath(); g.arc(px_-9*s, py_-9*s, 9*s, 0, Math.PI*2); g.fill();
+  g.strokeStyle = '#e8c89c'; g.lineWidth = 4*s;
+  g.beginPath(); g.ellipse(px_, py_+2*s, 52*s, 12*s, -0.3, 0, Math.PI*2); g.stroke();
+  // floating islands drift
+  const bob1 = Math.sin(t/70)*6*s, bob2 = Math.sin(t/85+2)*7*s, bob3 = Math.sin(t/60+4)*5*s;
+  drawIsland(W*0.16, H*0.30+bob1, 90*s, '#e5484d', 'N-RUN!');
+  drawIsland(W*0.86, H*0.55+bob2, 70*s, '#8ad4ff', '?');
+  drawIsland(W*0.68, H*0.18+bob3, 56*s, '#7ade5c', '?');
+  // ground hills
+  g.fillStyle = '#221a44';
+  for (let i=0;i<6;i++){
+    const hx = ((i*420*s - t*0.6*s) % (W+520*s) + W+520*s) % (W+520*s) - 260*s;
+    g.beginPath(); g.arc(hx, H+30*s, (150+(i%3)*70)*s, Math.PI, 0); g.fill();
+  }
+  g.fillStyle = '#2b2158';
+  for (let i=0;i<7;i++){
+    const hx = ((i*330*s - t*1.2*s) % (W+460*s) + W+460*s) % (W+460*s) - 230*s;
+    g.beginPath(); g.arc(hx, H+40*s, (110+(i%2)*50)*s, Math.PI, 0); g.fill();
+  }
+  // ground strip
+  g.fillStyle = '#171233'; g.fillRect(0, H-26*s, W, 26*s);
+  g.fillStyle = '#3f9e3f'; g.fillRect(0, H-30*s, W, 5*s);
+  // citizens parade
+  g.imageSmoothingEnabled = false;
+  for (let i=0;i<CHARS.length;i++){
+    const speed = 0.9 + (i%3)*0.25;
+    const x = ((i*170*s + t*speed*s) % (W + 80*s)) - 40*s;
+    const bob = Math.abs(Math.sin(t/7 + i))*3*s;
+    g.drawImage(CHARS[i], x, H - 30*s - 42*s - bob, 36*s, 42*s);
+  }
+}
+frame();
+
+/* citizens strip */
+const c2 = document.getElementById('citizens');
+const q = c2.getContext('2d');
+function size2(){ c2.width = c2.clientWidth * devicePixelRatio; c2.height = c2.clientHeight * devicePixelRatio; }
+addEventListener('resize', size2); size2();
+let t2 = 0;
+(function f2(){
+  requestAnimationFrame(f2);
+  t2++;
+  const s = devicePixelRatio;
+  q.clearRect(0,0,c2.width,c2.height);
+  q.imageSmoothingEnabled = false;
+  q.fillStyle = '#3f9e3f'; q.fillRect(0, c2.height-14*s, c2.width, 4*s);
+  q.fillStyle = '#171233'; q.fillRect(0, c2.height-10*s, c2.width, 10*s);
+  for (let i=0;i<CHARS.length;i++){
+    const speed = 0.8 + (i%3)*0.3;
+    const x = ((i*150*s + t2*speed*s) % (c2.width + 70*s)) - 35*s;
+    const bob = Math.abs(Math.sin(t2/7 + i))*3*s;
+    q.drawImage(CHARS[i], x, c2.height - 14*s - 56*s - bob, 48*s, 56*s);
+  }
+})();
+</script>
+</body>
+</html>

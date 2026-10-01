@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grown-Up Desk · SKETCH·A·GAME</title>
+<meta name="description" content="The parent side of Sketch·A·Game. Your family's worlds, the billing, the switches. All of it here.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0e1a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --void:#0e0e1a; --deep:#151528; --panel:#1c1c34; --border:#3c3c62;
+    --gold:#ffd428; --red:#e5484d; --blue:#8ad4ff; --green:#7ade5c; --pink:#f25ca2; --dim:#9a94b8; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--void); color:#fff; font-family:'Nunito',-apple-system,sans-serif; font-size:16px; line-height:1.6; }
+  nav{ position:sticky; top:0; z-index:60; background:rgba(14,14,26,0.92); backdrop-filter:blur(10px); border-bottom:2px solid var(--panel); }
+  .navin{ max-width:980px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:18px; }
+  .badge-logo{ background:var(--red); color:#fff; padding:9px 18px 10px; border-radius:12px; box-shadow:0 4px 0 #a12f34; font-family:'Press Start 2P',monospace; font-size:11px; letter-spacing:1px; text-decoration:none; }
+  .badge-logo b{ color:var(--gold); font-weight:400; }
+  .navlinks{ margin-left:auto; display:flex; gap:16px; font-weight:800; font-size:14px; align-items:center; }
+  .navlinks a{ color:var(--dim); text-decoration:none; } .navlinks a:hover{ color:#fff; }
+  .signout{ background:none; border:0; color:var(--dim); font-weight:800; font-size:14px; cursor:pointer; font-family:inherit; }
+  .signout:hover{ color:#fff; }
+  main{ max-width:980px; margin:0 auto; padding:44px 22px 80px; }
+  .banner{ border-radius:12px; padding:14px 18px; font-weight:800; font-size:14px; margin-bottom:28px; }
+  .banner.wait{ background:#241d05; border:2px solid var(--gold); color:var(--gold); }
+  .banner.bad{ background:#2a1113; border:2px solid var(--red); color:#ff9b9e; }
+  h1{ font-family:'Press Start 2P',monospace; font-size:clamp(16px,3.4vw,26px); line-height:1.7; }
+  .sub{ color:var(--dim); font-weight:700; margin-top:8px; }
+  h2{ font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); letter-spacing:1px; margin:44px 0 14px; line-height:1.8; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card{ background:var(--panel); border:2px solid var(--border); border-radius:14px; padding:20px; }
+  .card p{ color:#d5d0e8; font-weight:600; font-size:14.5px; }
+  .card .mut{ color:var(--dim); font-size:13px; font-weight:700; }
+  .maker{ display:flex; gap:14px; align-items:center; }
+  .avatar{ width:52px; height:52px; border-radius:12px; background:#0b0b18; border:2px solid var(--border); image-rendering:pixelated; flex-shrink:0; }
+  .mname{ font-weight:900; font-size:17px; }
+  .stat{ font-family:'Press Start 2P',monospace; font-size:15px; color:var(--green); }
+  .stat.none{ color:#4c4470; }
+  .statl{ font-size:12px; color:var(--dim); font-weight:800; letter-spacing:1px; margin-top:2px; }
+  .row3{ display:flex; gap:22px; flex-wrap:wrap; margin-top:12px; }
+  .addcard{ border:2px dashed #4c4c78; background:rgba(28,28,52,0.5); display:flex; align-items:center; justify-content:center; min-height:92px; color:var(--blue); font-weight:800; cursor:pointer; border-radius:14px; text-align:center; padding:16px; }
+  .worldrow{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .wname{ font-family:'Press Start 2P',monospace; font-size:11px; line-height:1.8; }
+  .plan{ font-size:12px; font-weight:900; color:var(--void); background:var(--gold); padding:3px 10px; border-radius:99px; }
+  .sw{ margin-left:auto; display:flex; align-items:center; gap:10px; font-weight:800; font-size:13.5px; color:var(--dim); }
+  .toggle{ width:46px; height:26px; border-radius:99px; background:#34345a; border:2px solid var(--border); position:relative; cursor:pointer; transition:background .15s; flex-shrink:0; }
+  .toggle::after{ content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#8f89b3; transition:all .15s; }
+  .toggle.on{ background:var(--green); }
+  .toggle.on::after{ left:22px; background:var(--void); }
+  .toggle.busy{ opacity:0.5; pointer-events:none; }
+  .drop{ border:2px dashed #4c4c78; border-radius:14px; padding:28px; text-align:center; color:var(--dim); font-weight:700; background:rgba(28,28,52,0.5); }
+  .btn{ display:inline-block; text-decoration:none; font-weight:900; padding:12px 22px; border-radius:12px; font-family:'Press Start 2P',monospace; font-size:11px; background:var(--gold); color:var(--void); box-shadow:0 4px 0 #b89400; border:0; cursor:pointer; margin-top:14px; line-height:1.7; }
+  .btn[disabled]{ opacity:0.55; cursor:not-allowed; box-shadow:none; }
+  .btn.line{ background:transparent; color:#fff; border:2px solid var(--border); box-shadow:none; }
+  ul.tw{ list-style:none; }
+  ul.tw li{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1.5px dashed #34345a; font-weight:700; font-size:14.5px; }
+  ul.tw li:last-child{ border-bottom:0; }
+  label{ display:block; font-weight:800; font-size:14px; margin-top:14px; }
+  input{ width:100%; margin-top:6px; padding:13px 14px; border-radius:11px; background:#0b0b18; border:2px solid var(--border); color:#fff; font-family:inherit; font-size:15.5px; font-weight:700; }
+  input:focus{ outline:0; border-color:var(--gold); }
+  .signin{ max-width:440px; }
+  .hidden{ display:none !important; }
+  .empty{ color:#6f6a96; font-weight:700; font-size:14.5px; }
+  footer{ border-top:2px solid var(--panel); text-align:center; padding:36px 22px; }
+  .foot-links{ display:flex; gap:8px 18px; justify-content:center; flex-wrap:wrap; font-weight:800; font-size:13.5px; margin-bottom:16px; }
+  .foot-links a{ color:var(--dim); text-decoration:none; }
+  .foot-links a:hover{ color:#fff; }
+  .co{ font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2.2; }
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="badge-logo" href="../">SKETCH<b>·A·</b>GAME</a>
+  <div class="navlinks">
+    <a href="../#map">The World</a>
+    <a href="../arcade/">The Arcade</a>
+    <a href="../#join">Pricing</a>
+    <button class="signout hidden" id="signout">Sign out</button>
+  </div>
+</div></nav>
+<main>
+  <div class="banner wait hidden" id="banner"></div>
+
+  <h1>THE GROWN-UP DESK</h1>
+  <p class="sub">Your family's worlds, the billing, the switches. All of it here.</p>
+
+  <!-- signed out -->
+  <section id="gate">
+    <h2>SIGN IN</h2>
+    <div class="card signin">
+      <p>No password. Put in the email you signed up with and we'll send a link that signs you in.</p>
+      <form id="signinform">
+        <label for="email">Your email<input id="email" type="email" autocomplete="email" required></label>
+        <button class="btn" type="submit" id="sendlink">SEND MY LINK</button>
+      </form>
+      <p class="mut" id="gatemsg" style="margin-top:12px;"></p>
+    </div>
+  </section>
+
+  <!-- signed in -->
+  <div id="desk" class="hidden">
+
+    <h2>YOUR MAKERS</h2>
+    <div class="grid" id="makers"></div>
+    <p class="mut" style="margin-top:12px; max-width:640px;">Add a maker: first name, age, pick an avatar. No email, no password. They join the family device with a code you approve, and their saves follow them into every game.</p>
+
+    <h2>THIS WEEK</h2>
+    <div class="card">
+      <div class="row3">
+        <div><div class="stat none" id="s-played">—</div><div class="statl">PLAYED</div></div>
+        <div><div class="stat none" id="s-built">—</div><div class="statl">BUILDING</div></div>
+        <div><div class="stat none" id="s-others">—</div><div class="statl">PLAYS BY OTHERS</div></div>
+        <div><div class="stat none" id="s-decrees">—</div><div class="statl">DECREES WENT LIVE</div></div>
+      </div>
+      <p class="mut" style="margin-top:12px;" id="weeknote">Counting starts the first time a world is played.</p>
+    </div>
+
+    <h2>WORLDS</h2>
+    <div id="worlds"></div>
+
+    <h2>SEND SKETCHES</h2>
+    <div class="drop">
+      <p>Photograph the finished sheets, flat on the table, good light.<br>Pick which maker they belong to and send. We'll write back when the build starts.</p>
+      <a class="btn" id="sendsketch" href="#">SEND BY EMAIL</a>
+    </div>
+
+    <h2>BILLING</h2>
+    <div class="card">
+      <p>One card, one page. Rule Your World is £10 a month or £50 a year. Epic World is £15 a month or £75 a year. Cancel whenever. The world stays playable, exactly as it was.</p>
+      <p class="mut" style="margin-top:10px;">Manage or cancel your subscription from the link in any receipt email, which opens your Stripe billing page. Full detail on <a href="../legal/refunds.html" style="color:var(--blue);">cancelling and refunds</a>.</p>
+    </div>
+
+    <h2>TELL ME WHEN</h2>
+    <div class="card">
+      <ul class="tw" id="notifs">
+        <li><div class="toggle" data-notify="notify_delivered"></div> a game arrives</li>
+        <li><div class="toggle" data-notify="notify_decree"></div> a decree goes live</li>
+        <li><div class="toggle" data-notify="notify_milestone"></div> a world hits a play milestone</li>
+        <li><div class="toggle" data-notify="notify_expiry"></div> anything needs your attention</li>
+      </ul>
+      <p class="mut" style="margin-top:10px;">Each one is a switch. Turn off anything you don't want.</p>
+    </div>
+
+  </div>
+</main>
+<footer>
+  <div class="foot-links">
+    <a href="../">Home</a>
+    <a href="../arcade/">The Arcade</a>
+    <a href="../legal/terms.html">Terms</a>
+    <a href="../legal/privacy.html">Privacy</a>
+    <a href="../legal/refunds.html">Cancelling &amp; refunds</a>
+    <a href="../legal/safety.html">Children's safety</a>
+  </div>
+  <p class="co">SKETCH·A·GAME · THE GROWN-UP DESK · NO ADS, NO CHAT, NO IN-APP PURCHASES</p>
+</footer>
+
+<script src="../config.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  var C = window.SAG || {};
+  var API = (C.apiBase || '').replace(/\/$/, '');
+  var KEY = 'sag.session';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var banner = $('banner'), gate = $('gate'), desk = $('desk');
+
+  function say(msg, bad) {
+    banner.textContent = msg;
+    banner.className = 'banner ' + (bad ? 'bad' : 'wait');
+    banner.classList.remove('hidden');
+  }
+
+  /* Set unconditionally: this link must never sit at href="#", signed in or not. */
+  $('sendsketch').href = 'mailto:' + (C.contactEmail || '')
+    + '?subject=' + encodeURIComponent('Sketches from the Grown-Up Desk');
+
+  /* Nothing to sign in to until the Worker is deployed. Say so plainly rather
+     than showing a dashboard full of numbers that were never real. */
+  if (!API) {
+    say('Family accounts open when the site launches. Until then, send sketches by email and we will set your world up by hand.');
+    gate.innerHTML = '<h2>SIGN IN</h2><div class="card signin">'
+      + '<p>Not open yet. Email us and we will do all of this for you in the meantime.</p>'
+      + '<a class="btn" id="gatemail" href="#">EMAIL US</a></div>';
+    var gm = $('gatemail');
+    if (gm) gm.href = 'mailto:' + (C.contactEmail || '') + '?subject=' + encodeURIComponent('Sketch·A·Game account');
+    return;
+  }
+
+  var token = localStorage.getItem(KEY);
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'Content-Type': 'application/json' },
+      opts.headers || {}, token ? { Authorization: 'Bearer ' + token } : {});
+    return fetch(API + path, opts).then(function (r) {
+      if (r.status === 401) { signOut(); throw new Error('signed out'); }
+      if (!r.ok) throw new Error(path + ' returned ' + r.status);
+      return r.status === 204 ? null : r.json();
+    });
+  }
+
+  function signOut() {
+    localStorage.removeItem(KEY);
+    token = null;
+    desk.classList.add('hidden');
+    gate.classList.remove('hidden');
+    $('signout').classList.add('hidden');
+  }
+  $('signout').addEventListener('click', signOut);
+
+  /* --- the magic link lands as #t=... --- */
+  var m = location.hash.match(/[#&]t=([^&]+)/);
+  if (m) {
+    history.replaceState(null, '', location.pathname + location.search);
+    fetch(API + '/auth/exchange', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + decodeURIComponent(m[1]) }
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) { localStorage.setItem(KEY, d.session); token = d.session; load(); })
+      .catch(function () { say('That sign-in link has expired. Ask for a fresh one below.', true); });
+  }
+
+  /* --- send a link --- */
+  $('signinform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('sendlink'), email = $('email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('gatemsg').textContent = 'That email address does not look right.'; return; }
+    btn.disabled = true; btn.textContent = 'SENDING…';
+    fetch(API + '/auth/start', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function () {
+        $('gatemsg').textContent = 'Check your inbox. The link works once and lasts 15 minutes.';
+        btn.textContent = 'LINK SENT';
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'SEND MY LINK';
+        $('gatemsg').textContent = 'That did not send. Try again in a minute, or email us.';
+      });
+  });
+
+  /* --- avatars, same pixel DNA as the games --- */
+  var AVATARS = {
+    jerry:  { skin:'#8d5524', hair:'#181410', shirt:'#e07b28', pants:'#4a3220' },
+    runner: { skin:'#f2c29b', hair:'#6b4a2b', shirt:'#3fa7d6', pants:'#35526b' },
+    bow:    { skin:'#f6d0b8', hair:'#f7d038', shirt:'#f25ca2', pants:'#c23a80', bow:'#ff8ac2' },
+    ninja:  { skin:'#f2c29b', hair:'#181410', shirt:'#f4f4f0', pants:'#f4f4f0', headband:'#e02222', shoe:'#f4f4f0' }
+  };
+  function drawAvatar(canvas, key) {
+    var o = AVATARS[key] || AVATARS.jerry, p = canvas.getContext('2d');
+    var px = function (x, y, w, h, col) { p.fillStyle = col; p.fillRect(x, y, w || 1, h || 1); };
+    p.clearRect(0, 0, 12, 14);
+    px(2,0,8,1,o.hair); px(1,1,10,2,o.hair); px(2,3,8,4,o.skin);
+    px(1,3,1,2,o.hair); px(10,3,1,2,o.hair);
+    if (o.headband) px(2,3,8,1,o.headband);
+    px(4,4,1,1,'#111'); px(8,4,1,1,'#111');
+    px(2,7,8,4,o.shirt); px(1,7,1,3,o.shirt); px(10,7,1,3,o.shirt);
+    px(2,11,8,2,o.pants);
+    px(1,13,4,1,o.shoe || '#3a2417'); px(7,13,4,1,o.shoe || '#3a2417');
+    if (o.bow) px(0,0,2,2,o.bow);
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]; }); }
+
+  /* --- render --- */
+  function renderMakers(makers, games) {
+    var box = $('makers');
+    box.innerHTML = '';
+    makers.forEach(function (mk) {
+      var owned = games.filter(function (g) { return g.maker_id === mk.id; }).length;
+      var el = document.createElement('div');
+      el.className = 'card maker';
+      el.innerHTML = '<canvas class="avatar" width="12" height="14"></canvas><div>'
+        + '<div class="mname">' + esc(mk.name) + ', ' + esc(mk.age) + '</div>'
+        + '<div class="mut">' + owned + (owned === 1 ? ' world' : ' worlds') + '</div></div>';
+      box.appendChild(el);
+      drawAvatar(el.querySelector('canvas'), mk.avatar);
+    });
+    var add = document.createElement('div');
+    add.className = 'addcard';
+    add.textContent = '+ Add a maker';
+    add.addEventListener('click', addMaker);
+    box.appendChild(add);
+  }
+
+  function addMaker() {
+    var name = prompt('First name only:');
+    if (!name) return;
+    var age = prompt('How old are they?');
+    if (!age) return;
+    api('/makers', { method: 'POST', body: JSON.stringify({ name: name, age: Number(age), avatar: 'jerry' }) })
+      .then(load)
+      .catch(function () { say('Could not add that maker. Try again in a moment.', true); });
+  }
+
+  var PLAN = { free: 'FREE · yours to keep', rule: 'RULE YOUR WORLD', epic: 'EPIC WORLD' };
+
+  function renderWorlds(games) {
+    var box = $('worlds');
+    if (!games.length) {
+      box.innerHTML = '<div class="card"><p class="empty">No worlds yet. Send us the first set of sketches and this is where it will appear.</p></div>';
+      return;
+    }
+    box.innerHTML = '';
+    games.forEach(function (g) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.style.marginBottom = '12px';
+      card.innerHTML = '<div class="worldrow">'
+        + '<div class="wname">' + (g.tier === 'free' ? '' : '⭐ ') + esc(g.title || g.id) + '</div>'
+        + '<span class="plan">' + (PLAN[g.tier] || esc(g.tier)) + '</span>'
+        + '<div class="sw">Public on the Arcade <div class="toggle' + (g.is_public ? ' on' : '') + '"></div></div></div>'
+        + '<p class="mut" style="margin-top:12px;">Public means: first name, age, and the game, on the Arcade leaderboard. '
+        + 'Nothing else. Flip it back to private any time and the page disappears.</p>';
+      var t = card.querySelector('.toggle');
+      t.addEventListener('click', function () {
+        var next = !t.classList.contains('on');
+        t.classList.add('busy');
+        api('/games/' + encodeURIComponent(g.id) + '/publish', {
+          method: 'PUT', body: JSON.stringify({ public: next })
+        }).then(function () { t.classList.toggle('on', next); g.is_public = next ? 1 : 0; })
+          .catch(function () { say('Could not change that just now. Nothing was published.', true); })
+          .then(function () { t.classList.remove('busy'); });
+      });
+      box.appendChild(card);
+    });
+  }
+
+  function renderWeek(w) {
+    if (!w) return;
+    var set = function (id, val, suffix) {
+      var el = $(id);
+      if (val === null || val === undefined) return;
+      el.textContent = val + (suffix || '');
+      el.classList.toggle('none', !val);
+    };
+    set('s-played', w.play_minutes, ' min');
+    set('s-built', w.build_minutes, ' min');
+    set('s-others', w.external_plays);
+    set('s-decrees', w.decrees);
+    if (!w.play_minutes && !w.build_minutes) {
+      $('weeknote').textContent = 'Nothing played yet this week. This fills in as soon as a world gets opened.';
+    } else {
+      $('weeknote').textContent = 'The week so far. It resets on Monday morning.';
+    }
+  }
+
+  function renderNotifs(acc) {
+    document.querySelectorAll('[data-notify]').forEach(function (t) {
+      var key = t.getAttribute('data-notify');
+      t.classList.toggle('on', acc[key] !== 0);
+      t.addEventListener('click', function () {
+        var next = !t.classList.contains('on');
+        t.classList.add('busy');
+        var body = {}; body[key] = next ? 1 : 0;
+        api('/account/notifications', { method: 'PUT', body: JSON.stringify(body) })
+          .then(function () { t.classList.toggle('on', next); })
+          .catch(function () { say('Could not save that switch.', true); })
+          .then(function () { t.classList.remove('busy'); });
+      });
+    });
+  }
+
+  function load() {
+    if (!token) return;
+    banner.classList.add('hidden');
+    Promise.all([api('/account'), api('/makers'), api('/games')])
+      .then(function (r) {
+        var acc = r[0], makers = r[1], games = r[2];
+        gate.classList.add('hidden');
+        desk.classList.remove('hidden');
+        $('signout').classList.remove('hidden');
+        renderMakers(makers, games);
+        renderWorlds(games);
+        renderWeek(acc.week);
+        renderNotifs(acc);
+      })
+      .catch(function (e) {
+        if (String(e.message) !== 'signed out') say('Could not load your desk. Refresh, or email us if it keeps happening.', true);
+      });
+  }
+
+  if (token) load();
+})();
+</script>
+</body>
+</html>

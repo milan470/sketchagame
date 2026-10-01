@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim your land · SKETCH·A·GAME</title>
+<meta name="description" content="Pick a plan, send your child's sketches, and we build the game. Three steps, about two minutes of grown-up time.">
+<link rel="canonical" href="https://sketchagame.com/start/">
+<meta property="og:title" content="Claim your land · Sketch·A·Game">
+<meta property="og:description" content="Pick a plan, send the sketches, we build the game.">
+<meta property="og:image" content="https://sketchagame.com/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  .steps{ counter-reset:s; margin-top:34px; }
+  .st{ display:flex; gap:18px; padding:24px 0; border-bottom:1.5px dashed #34345a; }
+  .st:last-child{ border-bottom:0; }
+  .st .num{ font-family:'Press Start 2P',monospace; color:var(--red); font-size:15px; flex-shrink:0; width:34px; padding-top:4px; }
+  .st .bd{ flex:1; min-width:0; }
+  .st h3{ margin-top:0; }
+
+  .plans{ display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; margin-top:18px; }
+  .pl{ background:var(--panel); border:2px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; }
+  .pl.hot{ border:3px solid var(--gold); }
+  .pl .ttl{ font-family:'Press Start 2P',monospace; font-size:10px; letter-spacing:1px; color:var(--blue); line-height:1.9; }
+  .pl.hot .ttl{ color:var(--gold); }
+  .pl .amt{ font-size:34px; font-weight:900; margin-top:8px; line-height:1.2; }
+  .pl .amt small{ font-size:14px; color:var(--dim); font-weight:700; }
+  .pl .alt{ font-weight:800; color:var(--dim); font-size:13.5px; margin-top:2px; }
+  .pl ul{ margin:14px 0 0 18px; font-size:14px; }
+  .pl .buys{ margin-top:auto; padding-top:18px; display:flex; flex-direction:column; gap:9px; }
+  .pl .buys .btn{ text-align:center; font-size:10px; padding:13px 14px; }
+  .pl .soon{ color:var(--dim); font-size:12px; font-weight:700; line-height:1.5; margin-top:2px; }
+
+  label{ display:block; font-weight:800; font-size:14px; margin-top:16px; color:#e6e2f5; }
+  input,select,textarea{
+    width:100%; margin-top:6px; padding:13px 14px; border-radius:11px;
+    background:#0b0b18; border:2px solid var(--border); color:#fff;
+    font-family:inherit; font-size:15.5px; font-weight:700;
+  }
+  input:focus,select:focus,textarea:focus{ outline:0; border-color:var(--gold); }
+  textarea{ min-height:96px; resize:vertical; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .two{ grid-template-columns:1fr; } }
+  .hint{ color:var(--dim); font-size:13px; font-weight:700; margin-top:6px; }
+  .err{ color:#ff9b9e; font-weight:800; font-size:14px; margin-top:10px; }
+  .ok{ display:none; }
+  .ok.show{ display:block; }
+  form.done{ display:none; }
+  .consent{ display:flex; gap:11px; align-items:flex-start; margin-top:20px; }
+  .consent input{ width:20px; height:20px; margin-top:2px; flex-shrink:0; accent-color:var(--gold); }
+  .consent span{ font-weight:700; font-size:14px; color:#d5d0e8; }
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="badge-logo" href="../">SKETCH<b>·A·</b>GAME</a>
+  <div class="navlinks">
+    <a href="../#map">The World</a>
+    <a href="../arcade/">The Arcade</a>
+    <a href="../#join">Pricing</a>
+  </div>
+</div></nav>
+
+<main>
+  <div class="card warn ok" id="thanks">
+    <h3>Payment received. Now the fun bit.</h3>
+    <p>Thank you. Your subscription is live. The next thing to do is send us the sketches, using the form below, and we will get building. If your child hasn't drawn them yet, <a href="../creation-kit.pdf" download="sketch-a-game-creation-kit.pdf">print the Creation Kit</a> and come back whenever you're ready.</p>
+  </div>
+
+  <h1>CLAIM YOUR LAND</h1>
+  <p class="lead">Three steps. About two minutes of grown-up time, and an afternoon of your child's.</p>
+
+  <div class="steps">
+
+    <div class="st">
+      <div class="num">I.</div>
+      <div class="bd">
+        <h3>Print the Creation Kit</h3>
+        <p>Five sheets to draw on, a cover, and a page telling a grown-up how to send them. Free, and yours whether or not you ever buy anything.</p>
+        <p><a class="btn btn-line" href="../creation-kit.pdf" download="sketch-a-game-creation-kit.pdf" style="margin-top:14px;">DOWNLOAD THE KIT ↓</a></p>
+      </div>
+    </div>
+
+    <div class="st">
+      <div class="num">II.</div>
+      <div class="bd">
+        <h3>Choose how far the world goes</h3>
+        <p>The first world is free and stays playable for good. Paying is what lets it keep growing.</p>
+        <div class="plans">
+
+          <div class="pl">
+            <div class="ttl">FOUND A WORLD</div>
+            <div class="amt">FREE</div>
+            <div class="alt">no card, no catch</div>
+            <ul>
+              <li>We build the first world</li>
+              <li>Playable anywhere, forever</li>
+              <li>Their name in the credits</li>
+              <li>Frozen once built</li>
+            </ul>
+            <div class="buys">
+              <a class="btn btn-line" href="#send">SEND SKETCHES ↓</a>
+            </div>
+          </div>
+
+          <div class="pl hot">
+            <div class="ttl">RULE YOUR WORLD</div>
+            <div class="amt">£10<small>/month</small></div>
+            <div class="alt">or £50 for the whole year</div>
+            <ul>
+              <li>The world keeps growing</li>
+              <li>One decree a day, live by breakfast</li>
+              <li>Publish to the Arcade, or don't</li>
+              <li>Family share codes</li>
+            </ul>
+            <div class="buys">
+              <a class="btn btn-gold" data-buy="ruleYearly" href="#">£50 FOR A YEAR</a>
+              <a class="btn btn-line" data-buy="ruleMonthly" href="#">£10 A MONTH</a>
+              <p class="soon" hidden>Card checkout opens shortly. Until then these buttons email us and we will set you up by hand.</p>
+            </div>
+          </div>
+
+          <div class="pl">
+            <div class="ttl" style="color:var(--pink);">EPIC WORLD</div>
+            <div class="amt">£15<small>/month</small></div>
+            <div class="alt">or £75 for the whole year</div>
+            <ul>
+              <li>A whole quest, with a world map</li>
+              <li>New levels as decrees, then a boss</li>
+              <li>Progress saved across levels</li>
+              <li>Everything in Rule Your World</li>
+            </ul>
+            <div class="buys">
+              <a class="btn btn-gold" data-buy="epicYearly" href="#">£75 FOR A YEAR</a>
+              <a class="btn btn-line" data-buy="epicMonthly" href="#">£15 A MONTH</a>
+              <p class="soon" hidden>Card checkout opens shortly. Until then these buttons email us and we will set you up by hand.</p>
+            </div>
+          </div>
+
+        </div>
+        <p class="hint">Prices include any tax due. Cancel whenever you like, and the world stays playable exactly as it was. Read <a href="../legal/refunds.html">cancelling and refunds</a> and the <a href="../legal/terms.html">terms</a> before you buy.</p>
+      </div>
+    </div>
+
+    <div class="st" id="send">
+      <div class="num">III.</div>
+      <div class="bd">
+        <h3>Send us the sketches</h3>
+        <p>Photograph the finished sheets, flat on the table, in good light. Pages, not the child. Then tell us who made them.</p>
+
+        <div class="card ok" id="sent">
+          <h3>Got it. Thank you.</h3>
+          <p id="sentbody"></p>
+        </div>
+
+        <form id="order" novalidate>
+          <div class="two">
+            <div>
+              <label for="pname">Your name<input id="pname" name="pname" autocomplete="name" required></label>
+            </div>
+            <div>
+              <label for="pemail">Your email<input id="pemail" name="pemail" type="email" autocomplete="email" required></label>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="cname">Your child's first name<input id="cname" name="cname" maxlength="20" required></label>
+              <p class="hint">First name only. We don't want a surname.</p>
+            </div>
+            <div>
+              <label for="cage">Their age<input id="cage" name="cage" type="number" min="3" max="17" required></label>
+            </div>
+          </div>
+          <label for="plan">Which plan
+            <select id="plan" name="plan">
+              <option value="free">Found a world — free</option>
+              <option value="rule">Rule Your World — £10/month or £50/year</option>
+              <option value="epic">Epic World — £15/month or £75/year</option>
+            </select>
+          </label>
+          <label for="idea">What's the game about? (in their words, if you can)
+            <textarea id="idea" name="idea" placeholder="A ninja who fights lava kittens and the boss is a giant fridge"></textarea>
+          </label>
+
+          <div class="consent">
+            <input type="checkbox" id="agree" required>
+            <span>I am the parent or guardian, I'm over 18, and I've read the <a href="../legal/terms.html">terms</a> and <a href="../legal/privacy.html">privacy policy</a>.</span>
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="startnow">
+            <span>Start building straight away. I understand that if I cancel within 14 days after you've built the world, you keep the first month's fee for the work already done. (<a href="../legal/refunds.html">Why this is here</a>.)</span>
+          </div>
+
+          <div class="err" id="err" hidden></div>
+          <button class="btn btn-gold" type="submit" id="go" style="margin-top:22px;">SEND TO THE PORTAL →</button>
+          <p class="hint" id="attachnote"></p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+  <div class="card">
+    <h3>For the grown-ups (the quiet bit)</h3>
+    <p>Nobody codes anything. Your child draws and gives the orders, we do the building. No ads, no chat, no strangers, and nothing your child can buy. Worlds are private until you decide otherwise. If you ever cancel, the world stays playable exactly as it was. Read the whole of it on the <a href="../legal/safety.html">children's safety page</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="../">Home</a>
+    <a href="../arcade/">The Arcade</a>
+    <a href="../story/">Our Story</a>
+    <a href="../legal/terms.html">Terms</a>
+    <a href="../legal/privacy.html">Privacy</a>
+    <a href="../legal/refunds.html">Cancelling &amp; refunds</a>
+    <a href="../legal/safety.html">Children's safety</a>
+  </div>
+  <p class="co">SKETCH·A·GAME · NO ADS, NO CHAT, NO IN-APP PURCHASES</p>
+</footer>
+
+<script src="../config.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  var C = window.SAG || {};
+
+  /* Stripe sends the parent back here with ?paid=1 after checkout. */
+  if (/[?&]paid=1/.test(location.search)) {
+    document.getElementById('thanks').classList.add('show');
+    document.getElementById('plan').value = /epic/.test(location.search) ? 'epic' : 'rule';
+  }
+
+  var form = document.getElementById('order');
+  var err = document.getElementById('err');
+  var note = document.getElementById('attachnote');
+
+  /* Without the Worker deployed there is nowhere to upload a photo to, so the
+     form composes a complete email instead and the photos ride along as
+     ordinary attachments. It works on day one and needs no server. */
+  note.textContent = C.apiBase
+    ? 'Next screen lets you attach the photographs.'
+    : 'This opens an email addressed to us with your answers filled in. Attach the photographs of the sheets to it and hit send.';
+
+  function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+
+    var v = {
+      pname:  document.getElementById('pname').value.trim(),
+      pemail: document.getElementById('pemail').value.trim(),
+      cname:  document.getElementById('cname').value.trim(),
+      cage:   document.getElementById('cage').value.trim(),
+      plan:   document.getElementById('plan').value,
+      idea:   document.getElementById('idea').value.trim(),
+      startnow: document.getElementById('startnow').checked
+    };
+
+    if (!v.pname || !v.pemail || !v.cname || !v.cage) return fail('Please fill in your name, your email, and your child’s first name and age.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.pemail)) return fail('That email address doesn’t look right.');
+    if (Number(v.cage) < 3 || Number(v.cage) > 17) return fail('Please enter an age between 3 and 17.');
+    if (!document.getElementById('agree').checked) return fail('Please confirm you’re the parent or guardian and have read the terms.');
+
+    var planLabel = { free: 'Found a world (free)', rule: 'Rule Your World', epic: 'Epic World' }[v.plan];
+    var lines = [
+      'Plan: ' + planLabel,
+      'Parent: ' + v.pname + ' <' + v.pemail + '>',
+      'Maker: ' + v.cname + ', age ' + v.cage,
+      'Start building straight away: ' + (v.startnow ? 'yes' : 'no'),
+      '',
+      'The game is about:',
+      v.idea || '(not said yet)',
+      '',
+      '--- Please attach the photographs of the Creation Kit sheets to this email. ---'
+    ].join('\n');
+
+    function done(msg) {
+      form.classList.add('done');
+      document.getElementById('sentbody').textContent = msg;
+      document.getElementById('sent').classList.add('show');
+      document.getElementById('sent').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    if (C.apiBase) {
+      var btn = document.getElementById('go');
+      btn.disabled = true; btn.textContent = 'SENDING…';
+      fetch(C.apiBase.replace(/\/$/, '') + '/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(v)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('bad status ' + r.status);
+        done('We have your details. Check your email for the link to upload the photographs of the sheets. We will write back when the build starts.');
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'SEND TO THE PORTAL →';
+        fail('That didn’t send. Email us at ' + C.contactEmail + ' and we’ll pick it up from there.');
+      });
+      return;
+    }
+
+    window.location.href = 'mailto:' + C.contactEmail
+      + '?subject=' + encodeURIComponent('Sketches from ' + v.cname + ', age ' + v.cage)
+      + '&body=' + encodeURIComponent(lines);
+    done('Your email app should have opened with everything filled in. Attach the photos of the sheets and send it. If nothing opened, email ' + C.contactEmail + ' directly.');
+  });
+})();
+</script>
+</body>
+</html>

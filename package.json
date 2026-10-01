@@ -1,0 +1,11 @@
+{
+  "name": "sketchagame",
+  "private": true,
+  "description": "A world drawn by kids. Every game begins on paper.",
+  "scripts": {
+    "test": "node --test backend/test/*.test.mjs",
+    "assets": "python3 tools/make_assets.py",
+    "kit": "python3 tools/make_kit.py",
+    "serve": "python3 -m http.server 8080"
+  }
+}

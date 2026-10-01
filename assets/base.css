@@ -1,0 +1,61 @@
+/* SKETCH·A·GAME — shared shell for the plainer pages: legal, order, 404.
+   The three showpiece pages (home, arcade, story) keep their own inline styles. */
+:root{
+  --void:#0e0e1a; --deep:#151528; --panel:#1c1c34; --border:#3c3c62;
+  --gold:#ffd428; --red:#e5484d; --blue:#8ad4ff; --green:#7ade5c; --pink:#f25ca2;
+  --dim:#9a94b8;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--void); color:#fff;
+  font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:17px; line-height:1.7;
+}
+.px{ font-family:'Press Start 2P','Courier New',monospace; }
+
+nav{ position:sticky; top:0; z-index:60; background:rgba(14,14,26,0.92); backdrop-filter:blur(10px); border-bottom:2px solid var(--panel); }
+.navin{ max-width:900px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.badge-logo{
+  background:var(--red); color:#fff; padding:9px 18px 10px; border-radius:12px;
+  box-shadow:0 4px 0 #a12f34; font-family:'Press Start 2P',monospace; font-size:11px;
+  letter-spacing:1px; text-decoration:none; flex-shrink:0;
+}
+.badge-logo b{ color:var(--gold); font-weight:400; }
+.navlinks{ margin-left:auto; display:flex; gap:16px; font-weight:800; font-size:14px; }
+.navlinks a{ color:var(--dim); text-decoration:none; }
+.navlinks a:hover{ color:#fff; }
+
+main{ max-width:820px; margin:0 auto; padding:44px 22px 80px; }
+h1{ font-family:'Press Start 2P',monospace; font-size:clamp(15px,3.2vw,24px); line-height:1.7; color:#fff; }
+h2{ font-family:'Press Start 2P',monospace; font-size:clamp(11px,2vw,13px); color:var(--gold); letter-spacing:1px; margin:42px 0 12px; line-height:1.9; }
+h3{ font-size:17px; font-weight:900; margin:26px 0 6px; color:#fff; }
+p{ margin-top:12px; color:#d5d0e8; font-weight:600; font-size:15.5px; }
+p.lead{ color:var(--dim); font-weight:700; margin-top:10px; }
+a{ color:var(--blue); }
+ul,ol{ margin:12px 0 0 22px; color:#d5d0e8; font-weight:600; font-size:15.5px; }
+li{ padding:5px 0; }
+strong,b{ color:#fff; }
+hr{ border:0; border-top:1.5px dashed #34345a; margin:34px 0; }
+
+.stamp{ font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2.2; margin-top:14px; }
+.card{ background:var(--panel); border:2px solid var(--border); border-radius:14px; padding:22px 24px; margin-top:20px; }
+.card.warn{ background:#241d05; border-color:var(--gold); }
+.card.warn p{ color:#e8dcae; }
+.card h3{ margin-top:0; }
+
+.btn{
+  display:inline-block; text-decoration:none; font-weight:900;
+  padding:15px 28px; border-radius:13px; font-family:'Press Start 2P',monospace;
+  font-size:12px; line-height:1.7; border:0; cursor:pointer; transition:transform .1s;
+}
+.btn:hover{ transform:translateY(-3px); }
+.btn-gold{ background:var(--gold); color:var(--void); box-shadow:0 6px 0 #b89400; }
+.btn-line{ background:transparent; color:#fff; border:3px solid var(--border); }
+.btn[disabled],.btn.off{ opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; }
+
+footer{ border-top:2px solid var(--panel); text-align:center; padding:44px 22px 60px; }
+.foot-links{ display:flex; gap:8px 20px; justify-content:center; flex-wrap:wrap; font-weight:800; font-size:13.5px; }
+.foot-links a{ color:var(--dim); text-decoration:none; }
+.foot-links a:hover{ color:#fff; }
+.co{ font-family:'Press Start 2P',monospace; font-size:9px; color:#5b567c; letter-spacing:1px; line-height:2.2; margin-top:18px; }

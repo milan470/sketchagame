@@ -1,0 +1,18 @@
+name = "sketchagame-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Fill in database_id from the output of:
+#   wrangler d1 create sketchagame
+[[d1_databases]]
+binding = "DB"
+database_name = "sketchagame"
+database_id = "TODO_D1_DATABASE_ID"
+
+[vars]
+# Where the magic-link emails should send people back to.
+SITE_URL = "https://sketchagame.com"
+
+# SECRET and RESEND_KEY are secrets, not vars. Set them with:
+#   wrangler secret put SECRET
+#   wrangler secret put RESEND_KEY

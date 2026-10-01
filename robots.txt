@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# The Grown-Up Desk is a signed-in area. Nothing there is useful to a crawler.
+Disallow: /family/
+
+Sitemap: https://sketchagame.com/sitemap.xml

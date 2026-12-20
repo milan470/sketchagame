@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sample,mazeSample,validate,testGame,runnerTick,runnerState,solveMaze} from './game.mjs';
+import {generate} from './provider.mjs';
+test('sample original runner passes simulated playthrough',()=>assert.equal(testGame(sample).passed,true));
+test('maze all gems and exit reachable',()=>assert.equal(testGame(mazeSample).passed,true));
+test('invalid unsafe status, unknown fields and HTML denied',()=>{assert.throws(()=>validate({...sample,hack:'x'}));assert.throws(()=>validate({...sample,title:'<script>x</script>'}));assert.throws(()=>validate({...sample,review:{needsReview:true,reason:'Review'}}));});
+test('no impossible consecutive runner obstacles',()=>assert.throws(()=>validate({...sample,course:['gem','hazard','hazard',...sample.course]})));
+test('unreachable gem fails maze',()=>assert.equal(solveMaze(['######','#S#GE#','#.#..#','######']),false));
+test('invalid teammate or oversized team blocked',()=>{assert.throws(()=>validate({...sample,teammates:[{name:'A',palette:[],sprite:[]}]}));assert.throws(()=>validate({...sample,teammates:Array(5).fill(sample.teammates[0])}));});
+test('all difficulty levels pass deterministic runner test',()=>{for(const difficulty of [1,2,3])assert.equal(testGame({...sample,difficulty}).passed,true);});
+test('runner fails when player hits hazard without jumping',()=>{let s=runnerState(sample);for(let i=0;i<10000&&!s.lost;i++)runnerTick(sample,s);assert.equal(s.lost,true);});
+const sheets=['idea','character-1','character-2','world','rules'].map(role=>({role,image:'data:image/jpeg;base64,/9j/AA=='}));
+test('provider maps labelled sheets to Responses API, returns validated game and milestones',async()=>{let stages=[];const fetcher=async(url,opts)=>{assert.equal(url,'https://api.openai.com/v1/responses');const b=JSON.parse(opts.body);assert.equal(b.store,false);assert.equal(b.text.format.strict,true);assert.equal(b.input[0].content.filter(c=>c.type==='input_image').length,5);return {ok:true,json:async()=>({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(sample)}]}]})};};const result=await generate({sheets,mode:'team',members:2,apiKey:'test',fetcher,onStage:s=>stages.push(s)});assert.deepEqual(stages,['reading','designing','testing']);assert.equal(result.qa.passed,true);});
+test('provider rejects missing teammate or refusal',async()=>{const args={sheets,mode:'team',members:2,apiKey:'test'};const reply=content=>async()=>({ok:true,json:async()=>({status:'completed',output:[{content}]})});await assert.rejects(()=>generate({...args,fetcher:reply([{type:'output_text',text:JSON.stringify({...sample,teammates:[]})}])}));await assert.rejects(()=>generate({...args,fetcher:reply([{type:'refusal'}])}));});
+test('live provider unavailable without project key',async()=>assert.rejects(()=>generate({sheets,mode:'team',members:2})));

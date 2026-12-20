@@ -1,0 +1,10 @@
+const members=Math.min(5,Math.max(1,Number.parseInt(new URLSearchParams(location.search).get('members'))||1));
+let n=0;const page=(title,desc,content)=>`<section class="page"><div class="head"><b>sketch<span>a</span>game.</b><span>PAGE ${++n} / ${members+3}</span></div><h1>${title}</h1><p>${desc}</p>${content}<footer>Original ideas only • No real names, faces, addresses or school details • Photograph this full sheet</footer></section>`;
+const line=label=>`<div class="line"><b>${label}</b><span></span></div>`;
+const box=(label,klass='')=>`<div class="draw ${klass}"><b>${label}</b></div>`;
+let html=page('Our game idea',members>1?'Talk together. What adventure will your characters go on?':'What adventure will your character go on?',line('Game title')+'<div class="choices">□ Jump & run &nbsp;&nbsp; □ Treasure maze &nbsp;&nbsp; □ Another idea</div>'+box('Draw your game cover','large')+line('What happens in the game?')+line('How do you win?'));
+for(let i=1;i<=members;i++)html+=page('Character '+i,'One creator, one character. Make them look however you imagine!',line('Invented character name')+box('Draw and colour your character','large')+box('Draw their special power or tool','medium')+line('What can they do?')+line('What do they collect?'));
+html+=page('Our world & levels','Plan the world together. Draw where your characters start, what they see, and where they finish.',line('World name')+box('Level 1 — where the adventure begins','medium grid')+box('Level 2 — what happens next?','medium grid')+box('Final level — how do we finish?','medium grid'));
+html+=page('Rules, treasures & traps','Design the fun challenges in your game. Decide what helps and what gets in the way.',box('Draw the treasures or things to collect','medium')+box('Draw the obstacles or monsters','medium')+line('What makes a player lose?')+line('How do players win?')+line('What makes the game special?'));
+document.querySelector('#pages').innerHTML=html;
+document.querySelector('#print').onclick=()=>window.print();
